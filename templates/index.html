@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loan Default Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><h1>Intelligent Loan Default Prediction</h1><p>Credit Risk Assessment System</p></header>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="message">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  <section class="panel">
+    <h2>Single Loan Prediction</h2>
+    <form method="POST">
+      <div class="grid">
+        <label>Age<input type="number" name="age" min="18" max="100" value="32" required></label>
+        <label>Monthly Income (₹)<input type="number" name="monthly_income" value="45000" required></label>
+        <label>Monthly Expense (₹)<input type="number" name="monthly_expense" value="22000" required></label>
+        <label>Loan Amount (₹)<input type="number" name="loan_amount" value="250000" required></label>
+        <label>Existing Balance (₹)<input type="number" name="existing_balance" value="50000" required></label>
+        <label>Savings (₹)<input type="number" name="savings" value="80000" required></label>
+        <label>Employment Years<input type="number" name="employment_years" value="5" required></label>
+        <label>Payment History Score (0-10)<input type="number" name="payment_history_score" min="0" max="10" value="8" required></label>
+        <label>Late Payments<input type="number" name="late_payments" min="0" value="1" required></label>
+        <label>Employment Type<select name="employment_type"><option>Salaried</option><option>Self-employed</option><option>Business</option></select></label>
+        <label>Marital Status<select name="marital_status"><option>Single</option><option>Married</option></select></label>
+        <label>Loan Purpose<select name="loan_purpose"><option>Home</option><option>Education</option><option>Personal</option><option>Business</option></select></label>
+      </div>
+      <button type="submit">Predict Loan Risk</button>
+    </form>
+    {% if result %}
+    <div class="result">
+      <h3>{{ result.prediction }}</h3>
+      <p>Risk Level: <strong>{{ result.risk }}</strong></p>
+      <p>Estimated default probability: <strong>{{ result.probability }}%</strong></p>
+      <small>Demo model output only; not a real lending decision.</small>
+    </div>
+    {% endif %}
+  </section>
+  <section class="panel">
+    <h2>Batch Prediction (CSV)</h2>
+    <p>Upload a CSV containing the same input columns used in the form. The output will be downloaded.</p>
+    <form action="/batch" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".csv" required>
+      <button type="submit">Upload and Predict</button>
+    </form>
+  </section>
+  <p><a href="/report">View Model Evaluation Report</a></p>
+</main>
+</body></html>

@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+models/
+static/*_confusion.png
+metrics.txt
+batch_predictions.csv

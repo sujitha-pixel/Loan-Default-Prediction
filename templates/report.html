@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Report</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><h1>Model Evaluation Report</h1></header><main>
+<section class="panel"><h2>Training Metrics</h2><pre>{{ metrics or "No metrics found. Run python train_model.py first." }}</pre></section>
+<section class="panel"><h2>Confusion Matrices</h2>
+<img class="chart" src="{{ url_for('static', filename='random_forest_confusion.png') }}" alt="Random Forest confusion matrix">
+<img class="chart" src="{{ url_for('static', filename='xgboost_confusion.png') }}" alt="XGBoost confusion matrix">
+</section><a href="/">Back to Home</a></main></body></html>
